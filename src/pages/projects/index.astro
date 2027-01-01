@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile, projects } from '../../data/profile';
+---
+
+<Base title={`Projects, ${profile.name}`} description={`Things ${profile.name} has built outside of work.`}>
+  <section class="page-top">
+    <h1>Projects</h1>
+    <p class="muted">Things I have built outside of work.</p>
+  </section>
+
+  <section aria-label="Projects">
+    <ul class="plain stack">
+      {
+        projects.map((project) => (
+          <li>
+            <h3>{project.url ? <a href={project.url}>{project.name}</a> : project.name}</h3>
+            <p>{project.note}</p>
+            <p class="muted small">{project.stack}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

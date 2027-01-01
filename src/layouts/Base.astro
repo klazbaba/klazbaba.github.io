@@ -12,6 +12,12 @@ const {
   description = profile.intro.join(' '),
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  { href: '/work/', label: 'Work' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
+];
+const current = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 
 <html lang="en">
@@ -40,9 +46,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <header class="site-header">
         <a class="home" href="/">{profile.name}</a>
         <nav aria-label="Main">
-          <a href="/#work">Work</a>
-          <a href="/#projects">Projects</a>
-          <a href="/writing/">Writing</a>
+          {links.map((link) => (
+            <a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>
+          ))}
           <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>

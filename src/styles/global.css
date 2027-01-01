@@ -187,3 +187,49 @@ ul.plain {
   max-width: 100%;
   height: auto;
 }
+
+.page-top {
+  border-top: 0;
+  padding-block: 2rem 1rem;
+}
+
+.page-top h1 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  margin: 0 0 0.5rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.stack > li + li {
+  margin-top: 1.25rem;
+}
+
+.stack p {
+  margin: 0.2rem 0 0;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.more {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.site-header nav a[aria-current='page'] {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
