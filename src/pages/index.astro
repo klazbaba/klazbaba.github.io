@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, currentRole, earlierRoles, projects, apps } from '../data/profile';
+import { getPublishedPosts } from '../data/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<Base>
+  <section class="intro" aria-labelledby="intro-name">
+    <h1 id="intro-name">{profile.name}</h1>
+    <p class="role">{profile.role} · {profile.focus}</p>
+    {profile.intro.map((line) => <p>{line}</p>)}
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <article class="current">
+      <div class="row">
+        <h3>{currentRole.company}</h3>
+        <span class="muted">{currentRole.period}</span>
+      </div>
+      <p class="muted">{currentRole.title}. {currentRole.blurb}</p>
+      <ul>
+        {currentRole.highlights.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
+
+    <h3 class="sub">Before that</h3>
+    <ul class="plain roles">
+      {
+        earlierRoles.map((role) => (
+          <li>
+            <div class="row">
+              <strong>{role.company}</strong>
+              <span class="muted">
+                {role.place}, {role.period}
+              </span>
+            </div>
+            <p>{role.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <ul class="plain cards">
+      {
+        projects.map((project) => (
+          <li>
+            <h3>{project.url ? <a href={project.url}>{project.name}</a> : project.name}</h3>
+            <p>{project.note}</p>
+            <p class="muted small">{project.stack}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        <ul class="plain posts">
+          {posts.map((post) => (
+            <li>
+              <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+              <time class="muted" datetime={post.data.pubDate.toISOString()}>
+                {dateFmt.format(post.data.pubDate)}
+              </time>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/writing/">All writing</a>
+        </p>
+      </section>
+    )
+  }
+
+  <section id="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title">Shipped apps</h2>
+    <ul class="plain apps">
+      {apps.map((app) => <li><a href={app.url}>{app.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>
+      Email me at <a href={`mailto:${profile.email}`}>{profile.email}</a>, or find my code on
+      <a href={profile.github}>GitHub</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    border-top: 0;
+    padding-block: 3rem 2.5rem;
+  }
+  .intro h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    margin: 0 0 0.25rem;
+  }
+  .role {
+    color: var(--accent);
+    font-weight: 550;
+    margin: 0 0 1.5rem;
+  }
+  .intro p:not(.role) {
+    margin: 0 0 0.75rem;
+    max-width: 38rem;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    margin: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+  }
+  .current p {
+    margin: 0.25rem 0 0.75rem;
+  }
+  .current ul {
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+  .current li + li {
+    margin-top: 0.5rem;
+  }
+  .sub {
+    margin: 2.25rem 0 1rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .roles li + li,
+  .cards li + li {
+    margin-top: 1.25rem;
+  }
+  .roles p,
+  .cards p {
+    margin: 0.2rem 0 0;
+  }
+  .small {
+    font-size: 0.875rem;
+  }
+  .posts li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .posts li + li {
+    margin-top: 0.5rem;
+  }
+  .apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .apps a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+  .apps a:hover {
+    text-decoration: underline;
+  }
+</style>
