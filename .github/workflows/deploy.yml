@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 1 * *' # rebuild monthly so the years count stays current
 
 permissions:
   contents: read

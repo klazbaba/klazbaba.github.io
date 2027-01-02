@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { profile, currentRole, earlierRoles, apps } from '../../data/profile';
+import { profile, currentRole, earlierRoles, apps, yearsShipping } from '../../data/profile';
+
+const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
+const yearsWord = words[yearsShipping] ?? String(yearsShipping);
 ---
 
 <Base title={`Work, ${profile.name}`} description={`Where ${profile.name} has worked and what shipped.`}>
   <section class="page-top">
     <p class="eyebrow">Work</p>
-    <h1>Eight years of shipping.</h1>
+    <h1>{yearsWord} years of shipping.</h1>
     <p class="muted">Web, mobile and backend, at companies in the UAE, Saudi Arabia, Canada, Pakistan and Nigeria.</p>
   </section>
 

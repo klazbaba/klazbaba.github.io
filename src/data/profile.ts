@@ -1,3 +1,9 @@
+// First professional role: LidStack, March 2018. Counted at build time.
+const careerStart = new Date(2018, 2, 1);
+const now = new Date();
+export const yearsShipping =
+  now.getFullYear() - careerStart.getFullYear() - (now.getMonth() < careerStart.getMonth() ? 1 : 0);
+
 export const profile = {
   name: 'Abdul-Azeez Giwa',
   role: 'Senior Software Engineer',
@@ -6,14 +12,16 @@ export const profile = {
   email: 'giwaklaz@gmail.com',
   github: 'https://github.com/klazbaba',
   intro: [
-    'I have spent 8+ years shipping production software.',
-    'I work end to end, across every platform a product runs on, and I usually own a feature everywhere it appears rather than on one surface.',
+    'I am a software engineer based in Ilorin, Nigeria.',
+    `I have spent ${yearsShipping}+ years shipping production software, for companies in various industries around the world.`,
+    'I started out building mobile apps. Today I work end to end, across every platform a product runs on, and I usually own a feature everywhere it appears rather than on one surface.',
     'I also own the release and hotfix process, and the tooling that keeps team conventions consistent.',
+    'Outside work, I build side projects, like a quiz platform for a Yoruba Quran tafseer series.',
   ],
 };
 
 export const stats = [
-  { value: '8+', label: 'years shipping production software' },
+  { value: `${yearsShipping}+`, label: 'years shipping production software' },
   { value: '7', label: 'apps live on the App Store and Play Store' },
   { value: '67.3%', label: 'fewer Android crashes at Swept' },
   { value: '5', label: 'countries worked across' },

@@ -13,13 +13,18 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
     <p class="status"><span class="dot" aria-hidden="true"></span>Now at {currentRole.company}</p>
     <h1 id="intro-name">{profile.name}</h1>
     <p class="role">{profile.role} · <em>{profile.focus}</em></p>
-    <div class="intro">
-      {profile.intro.map((line) => <p>{line}</p>)}
-    </div>
     <p class="ctas">
       <a class="button" href="/work/">See my work</a>
       <a class="button ghost" href={`mailto:${profile.email}`}>Get in touch</a>
     </p>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 class="eyebrow" id="about-title">Who I am</h2>
+    <p class="hello">Hi, I am Abdul-Azeez.</p>
+    <div class="intro">
+      {profile.intro.map((line) => <p>{line}</p>)}
+    </div>
   </section>
 
   <section class="stats" aria-label="At a glance">
@@ -73,7 +78,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
 
   <section class="contact" aria-labelledby="contact-title">
     <h2 class="eyebrow" id="contact-title">Contact</h2>
-    <p class="big">Have something in mind? Let's talk.</p>
+    <p class="big">Have something in mind? Let us talk.</p>
     <p>
       <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.github}>GitHub</a>
     </p>
@@ -147,11 +152,19 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
     max-width: 36rem;
     font-size: 1.125rem;
   }
+  .hello {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 540;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
   .ctas {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin: 2rem 0 0;
+    margin: 0;
   }
   .button {
     display: inline-block;
