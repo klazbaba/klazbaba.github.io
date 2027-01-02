@@ -12,6 +12,13 @@ export const profile = {
   ],
 };
 
+export const stats = [
+  { value: '8+', label: 'years shipping production software' },
+  { value: '7', label: 'apps live on the App Store and Play Store' },
+  { value: '67.3%', label: 'fewer Android crashes at Swept' },
+  { value: '5', label: 'countries worked across' },
+];
+
 export const currentRole = {
   company: 'RemotePass',
   title: 'Senior Software Engineer',
@@ -41,18 +48,18 @@ export const projects = [
     name: 'Tafseer Quiz Platform',
     url: 'https://beyondquranrecitation.net',
     note: 'Timed juz quizzes and certificates for learners following a Yoruba Quran tafseer series on YouTube.',
-    stack: 'React, Express, Prisma, PostgreSQL',
+    stack: ['React', 'Express', 'Prisma', 'PostgreSQL'],
   },
   {
     name: 'webOS Server Wake',
     note: 'An LG TV app with a background service that keeps a free-tier server awake while another app holds the foreground.',
-    stack: 'webOS, JavaScript',
+    stack: ['webOS', 'JavaScript'],
   },
   {
     name: 'react-native-form-component',
     url: 'https://www.npmjs.com/package/react-native-form-component',
     note: 'Open-source form and validation library for React Native. Published in 2020 and still used, at roughly 500 downloads a month.',
-    stack: 'React Native, TypeScript',
+    stack: ['React Native', 'TypeScript'],
   },
 ];
 

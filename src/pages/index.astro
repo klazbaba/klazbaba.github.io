@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, currentRole, projects } from '../data/profile';
+import ProjectCards from '../components/ProjectCards.astro';
+import { profile, currentRole, stats } from '../data/profile';
 import { getPublishedPosts } from '../data/posts';
 
 const posts = (await getPublishedPosts()).slice(0, 3);
@@ -8,40 +9,51 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
 ---
 
 <Base>
-  <section class="intro" aria-labelledby="intro-name">
+  <section class="hero" aria-labelledby="intro-name">
+    <p class="status"><span class="dot" aria-hidden="true"></span>Now at {currentRole.company}</p>
     <h1 id="intro-name">{profile.name}</h1>
-    <p class="role">{profile.role} · {profile.focus}</p>
-    {profile.intro.map((line) => <p>{line}</p>)}
-  </section>
-
-  <section aria-labelledby="now-title">
-    <h2 id="now-title">Now</h2>
-    <p>
-      {currentRole.title} at <strong>{currentRole.company}</strong>, working on money movement, onboarding and
-      compliance across web and mobile, and on how the team ships.
+    <p class="role">{profile.role} · <em>{profile.focus}</em></p>
+    <div class="intro">
+      {profile.intro.map((line) => <p>{line}</p>)}
+    </div>
+    <p class="ctas">
+      <a class="button" href="/work/">See my work</a>
+      <a class="button ghost" href={`mailto:${profile.email}`}>Get in touch</a>
     </p>
-    <p class="more"><a href="/work/">All work and shipped apps</a></p>
   </section>
 
-  <section aria-labelledby="projects-title">
-    <h2 id="projects-title">Projects</h2>
-    <ul class="plain stack">
+  <section class="stats" aria-label="At a glance">
+    <ul class="plain">
       {
-        projects.map((project) => (
+        stats.map((stat) => (
           <li>
-            <h3>{project.url ? <a href={project.url}>{project.name}</a> : project.name}</h3>
-            <p>{project.note}</p>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
           </li>
         ))
       }
     </ul>
-    <p class="more"><a href="/projects/">More on projects</a></p>
+  </section>
+
+  <section aria-labelledby="now-title">
+    <h2 class="eyebrow" id="now-title">Now</h2>
+    <p class="lede">
+      {currentRole.title} at <strong>{currentRole.company}</strong>, working on money movement, onboarding and
+      compliance across web and mobile, and on how the team ships.
+    </p>
+    <p class="more"><a href="/work/">All work and shipped apps →</a></p>
+  </section>
+
+  <section aria-labelledby="projects-title">
+    <h2 class="eyebrow" id="projects-title">Projects</h2>
+    <ProjectCards />
+    <p class="more"><a href="/projects/">More on projects →</a></p>
   </section>
 
   {
     posts.length > 0 && (
       <section aria-labelledby="writing-title">
-        <h2 id="writing-title">Writing</h2>
+        <h2 class="eyebrow" id="writing-title">Writing</h2>
         <ul class="plain posts">
           {posts.map((post) => (
             <li>
@@ -53,37 +65,154 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
           ))}
         </ul>
         <p class="more">
-          <a href="/writing/">All writing</a>
+          <a href="/writing/">All writing →</a>
         </p>
       </section>
     )
   }
 
-  <section aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
+  <section class="contact" aria-labelledby="contact-title">
+    <h2 class="eyebrow" id="contact-title">Contact</h2>
+    <p class="big">Have something in mind? Let's talk.</p>
     <p>
-      Email me at <a href={`mailto:${profile.email}`}>{profile.email}</a>, or find my code on
-      <a href={profile.github}>GitHub</a>.
+      <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.github}>GitHub</a>
     </p>
   </section>
 </Base>
 
 <style>
-  .intro {
-    border-top: 0;
-    padding-block: 3rem 2.5rem;
+  .hero {
+    position: relative;
+    padding-block: 4.5rem 2.5rem;
   }
-  .intro h1 {
-    font-size: clamp(2rem, 6vw, 2.75rem);
-    margin: 0 0 0.25rem;
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: -6rem;
+    width: 26rem;
+    height: 18rem;
+    max-width: 100vw;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #2fb67c;
+    box-shadow: 0 0 0 0 rgba(47, 182, 124, 0.5);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 0.45rem rgba(47, 182, 124, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(47, 182, 124, 0);
+    }
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 10vw, 4.75rem);
+    line-height: 1;
+    margin: 0;
   }
   .role {
-    color: var(--accent);
+    margin: 0.9rem 0 1.75rem;
+    font-size: 1.125rem;
     font-weight: 550;
-    margin: 0 0 1.5rem;
+    color: var(--accent);
   }
-  .intro p:not(.role) {
-    margin: 0 0 0.75rem;
+  .role em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 480;
+    font-size: 1.2em;
+  }
+  .intro p {
+    margin: 0 0 0.8rem;
+    max-width: 36rem;
+    font-size: 1.125rem;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+  }
+  .button {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    background-image: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .button:hover {
+    color: var(--bg);
+    transform: translateY(-2px);
+  }
+  .button.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--rule);
+  }
+  .button.ghost:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .stats {
+    padding-block: 1rem 2rem;
+  }
+  .stats ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1px;
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--rule);
+  }
+  .stats li {
+    padding: 1.25rem;
+    background: var(--surface);
+  }
+  .stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 560;
+    line-height: 1.1;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .stats span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 0;
     max-width: 38rem;
   }
   .posts li {
@@ -94,5 +223,16 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
   }
   .posts li + li {
     margin-top: 0.5rem;
+  }
+  .contact .big {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 540;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+  }
+  .contact p {
+    margin: 0;
   }
 </style>

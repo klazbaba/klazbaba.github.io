@@ -5,30 +5,30 @@ import { profile, currentRole, earlierRoles, apps } from '../../data/profile';
 
 <Base title={`Work, ${profile.name}`} description={`Where ${profile.name} has worked and what shipped.`}>
   <section class="page-top">
-    <h1>Work</h1>
-    <p class="muted">8+ years across web, mobile and backend, at companies in the UAE, Saudi Arabia, Canada, Pakistan and Nigeria.</p>
+    <p class="eyebrow">Work</p>
+    <h1>Eight years of shipping.</h1>
+    <p class="muted">Web, mobile and backend, at companies in the UAE, Saudi Arabia, Canada, Pakistan and Nigeria.</p>
   </section>
 
-  <section aria-labelledby="current-title">
-    <div class="row">
-      <h2 id="current-title" class="company">{currentRole.company}</h2>
-      <span class="muted">{currentRole.period}</span>
-    </div>
-    <p class="muted">{currentRole.title}. {currentRole.blurb}</p>
-    <ul class="highlights">
-      {currentRole.highlights.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section aria-labelledby="earlier-title">
-    <h2 id="earlier-title">Before that</h2>
-    <ul class="plain stack">
+  <section aria-label="Experience">
+    <ol class="plain timeline">
+      <li class="current">
+        <div class="row">
+          <h2 class="company">{currentRole.company}</h2>
+          <span class="when">{currentRole.period}</span>
+        </div>
+        <p class="title">{currentRole.title}</p>
+        <p class="muted">{currentRole.blurb}</p>
+        <ul class="highlights">
+          {currentRole.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+      </li>
       {
         earlierRoles.map((role) => (
           <li>
             <div class="row">
               <h3>{role.company}</h3>
-              <span class="muted">
+              <span class="when">
                 {role.place}, {role.period}
               </span>
             </div>
@@ -36,35 +36,91 @@ import { profile, currentRole, earlierRoles, apps } from '../../data/profile';
           </li>
         ))
       }
-    </ul>
+    </ol>
   </section>
 
   <section aria-labelledby="apps-title">
-    <h2 id="apps-title">Shipped apps</h2>
+    <h2 class="eyebrow" id="apps-title">Shipped apps</h2>
     <ul class="plain apps">
-      {apps.map((app) => <li><a href={app.url}>{app.name}</a></li>)}
+      {apps.map((app) => <li><a href={app.url}>{app.name}<span aria-hidden="true">↗</span></a></li>)}
     </ul>
   </section>
 </Base>
 
 <style>
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 1px;
+    background: var(--rule);
+  }
+  .timeline > li {
+    position: relative;
+  }
+  .timeline > li + li {
+    margin-top: 1.75rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.5rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--muted);
+  }
+  .timeline > li.current::before {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .timeline p {
+    margin: 0.25rem 0 0;
+  }
+  .current {
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .timeline > li.current::before {
+    top: 2.1rem;
+  }
   .company {
-    font-size: 1.25rem;
-    text-transform: none;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    font-weight: 650;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
     margin: 0;
   }
-  section > p {
-    margin: 0.25rem 0 0.75rem;
+  .title {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .when {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .highlights {
+    margin: 1rem 0 0;
     padding-left: 1.1rem;
-    margin: 0;
   }
   .highlights li + li {
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
+  }
+  .highlights li::marker {
+    color: var(--accent);
   }
   .apps {
     display: flex;
@@ -72,14 +128,22 @@ import { profile, currentRole, earlierRoles, apps } from '../../data/profile';
     gap: 0.5rem;
   }
   .apps a {
-    display: inline-block;
-    padding: 0.3rem 0.75rem;
+    display: inline-flex;
+    gap: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rule);
     border-radius: 999px;
-    background: var(--accent-soft);
-    text-decoration: none;
+    background: var(--surface);
+    color: var(--text);
     font-size: 0.9375rem;
+    background-image: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .apps a span {
+    color: var(--accent);
   }
   .apps a:hover {
-    text-decoration: underline;
+    border-color: var(--accent);
+    transform: translateY(-2px);
   }
 </style>

@@ -1,0 +1,28 @@
+---
+import { projects } from '../data/profile';
+---
+
+<ul class="plain cards">
+  {
+    projects.map((project) => (
+      <li class="card">
+        <h3>
+          {project.url ? (
+            <a href={project.url}>
+              {project.name}
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            project.name
+          )}
+        </h3>
+        <p>{project.note}</p>
+        <ul class="pills" aria-label="Built with">
+          {project.stack.map((tech) => (
+            <li>{tech}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

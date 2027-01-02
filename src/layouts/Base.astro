@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import { profile } from '../data/profile';
 
@@ -44,7 +47,7 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
   <body>
     <div class="wrap">
       <header class="site-header">
-        <a class="home" href="/">{profile.name}</a>
+        <a class="home" href="/" aria-label={`${profile.name}, home`}><span class="monogram" aria-hidden="true">AG</span></a>
         <nav aria-label="Main">
           {links.map((link) => (
             <a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>
@@ -60,9 +63,9 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
       </main>
       <footer class="site-footer">
         <span>{profile.location}</span>
-        <span>
-          <a href={`mailto:${profile.email}`}>Email</a> ·
-          <a href={profile.github}>GitHub</a> ·
+        <span class="footer-links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.github}>GitHub</a>
           <a href="/rss.xml">RSS</a>
         </span>
       </footer>
